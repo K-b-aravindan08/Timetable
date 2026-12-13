@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14456b">
+<title>II Year IT Timetable - Even Semester</title>
+<script>document.documentElement.className="js";try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#f3f6fb;--surface:#fff;--ink:#12203a;--mute:#5a6b86;--line:#d8e1ee;--brand:#14456b;--teal:#2a9d8f;--amber:#f4a300;--r:18px;--sh:0 1px 2px rgba(18,32,58,.05),0 10px 30px rgba(18,32,58,.07);--tl:32%;--ta:.14;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--surface:#131c30;--ink:#e7eefb;--mute:#93a3c1;--line:#24304a;--brand:#7db4ff;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);--tl:74%;--ta:.24;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1220;--surface:#131c30;--ink:#e7eefb;--mute:#93a3c1;--line:#24304a;--brand:#7db4ff;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);--tl:74%;--ta:.24;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+a{color:var(--brand);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{line-height:1.15;margin:0;letter-spacing:-.02em}
+ul,ol{padding:0;margin:0}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 18px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);margin-right:auto;letter-spacing:-.01em}
+.bar ul{display:flex;gap:6px;list-style:none}
+.bar .tab{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;text-decoration:none;font-weight:700;color:var(--mute);transition:background .2s,color .2s,transform .2s}
+.bar .tab:hover{transform:translateY(-1px);color:var(--ink)}
+.tab[aria-current=true]{background:var(--brand);color:#fff!important}
+#theme{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:1.1rem;cursor:pointer}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 0 96px;background:radial-gradient(900px 400px at 85% -10%,rgba(42,157,143,.55),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(244,163,0,.22),transparent 60%),linear-gradient(135deg,#0d2a47,#14456b 60%,#1b6a7a)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.eyebrow{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.hero .eyebrow{color:#9fe0d6}
+.hero h1{font-size:clamp(2rem,5.2vw,3.5rem);font-weight:800;margin-bottom:14px}
+.lead{margin:0 0 24px;max-width:46ch;color:#d3e4f5;font-size:1.05rem}
+.hero img{width:100%;height:auto;border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;margin-bottom:18px}
+.pick a{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:16px;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:transform .2s,background .2s}
+.pick a:hover{transform:translateY(-3px);background:rgba(255,255,255,.2)}
+.pick b{font-size:1.7rem;line-height:1}.pick small{opacity:.8}
+.pick a[aria-current=true]{background:#fff;color:#0d2a47}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:.84rem}
+.chips a{color:#fff}
+/* sections */
+main{margin-top:-52px;position:relative}
+.sec{content-visibility:auto;contain-intrinsic-size:1400px}
+.js .sec:not(.on){display:none}
+.sec.on{animation:in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.sechead{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px;margin-bottom:14px}
+.sechead h2{font-size:clamp(1.5rem,3.6vw,2.2rem);color:var(--brand)}
+.nowbox{position:relative;overflow:hidden;display:none;align-items:center;gap:10px;margin:0;padding:10px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:650;font-size:.92rem}
+.nowbox.on{display:flex}
+.nowbox i{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(42,157,143,.6)}100%{box-shadow:0 0 0 12px transparent}}
+.nowbox b{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width 1s linear}
+.jump{display:flex;gap:8px;overflow-x:auto;list-style:none;padding:2px 0 14px;scrollbar-width:none}
+.jump a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);text-decoration:none;font-size:.88rem;font-weight:600;transition:background .2s,color .2s}
+.jump a:hover{background:var(--brand);color:var(--surface)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin-bottom:16px}
+.card h3{font-size:1.25rem;margin-bottom:6px;color:var(--brand);display:flex;align-items:center;gap:10px}
+.card h3::before{content:"";width:6px;height:1.1em;border-radius:3px;background:linear-gradient(var(--teal),var(--amber))}
+.hint{margin:0 0 14px;color:var(--mute);font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+th,td{padding:10px 8px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+tr>:last-child{border-right:0}tr:last-child>*{border-bottom:0}
+.tt{min-width:880px}
+.tt th[scope=col]{background:var(--bg);color:var(--mute);font-weight:600;line-height:1.3}
+.tt th b{display:block;color:var(--ink);font-size:.84rem}.tt th small{font-size:.72rem}
+.tt th[scope=row]{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;padding-left:14px;font-weight:700;min-width:104px;box-shadow:1px 0 0 var(--line)}
+.tt th.today{background:var(--brand);color:var(--surface)}
+.tt th.today::after{content:" · today";font-weight:400;font-size:.7rem;opacity:.85}
+.tt td[data-k]{--h:215;background:hsl(var(--h) 85% 55%/var(--ta));box-shadow:inset 3px 0 0 hsl(var(--h) 75% 48%);font-weight:650;cursor:pointer;transition:opacity .25s,transform .15s}
+.tt td[data-k]:hover{transform:scale(1.04);position:relative;z-index:2}
+.k-DCN{--h:212!important}.k-DMGT{--h:340!important}.k-JAVA{--h:22!important}.k-ADA{--h:152!important}.k-IP{--h:188!important}.k-PE{--h:282!important}.k-RIGG{--h:46!important}.k-NPTEL{--h:100!important}
+.tt td.lab{--h:262!important;font-weight:500}
+.tt td.lab strong{display:block;font-size:.68rem;letter-spacing:.16em;color:hsl(var(--h) 65% var(--tl))}
+.tt td.lab span{display:block}
+.tt td.gate{--h:38!important}.tt td.gate em{font-style:normal;font-weight:700;color:hsl(38 90% var(--tl))}
+.tt td.lunch{background:var(--bg);box-shadow:none;cursor:default;color:var(--mute);letter-spacing:.35em;font-size:.72rem;writing-mode:vertical-rl;text-orientation:upright;width:40px}
+.tt td.now{outline:3px solid var(--amber);outline-offset:-3px;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(1.15)}}
+.tt.dim td[data-k]:not(.hl):not(.lunch){opacity:.25}
+.legend{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:14px}
+.chip{font:inherit;font-size:.82rem;font-weight:650;padding:4px 12px;border-radius:999px;cursor:pointer;color:var(--ink);--h:215;border:1px solid hsl(var(--h) 70% 50%/.5);background:hsl(var(--h) 85% 55%/var(--ta));transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:hsl(var(--h) 70% 42%);color:#fff;border-color:transparent}
+.fac{min-width:560px}.fac td,.fac th{text-align:left;padding:9px 14px}
+.fac th[scope=col]{background:var(--bg);color:var(--mute);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.fac th[scope=colgroup]{background:color-mix(in srgb,var(--teal) 12%,var(--surface));color:var(--brand);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.fac td:nth-child(2){color:var(--mute);font-size:.82rem;white-space:nowrap}
+.fac tr:hover td{background:var(--bg)}
+/* lists */
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;list-style:none;margin-top:10px}
+.courses>li{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.courses h4{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.courses ul{padding-left:1.1em}.courses li li{margin:3px 0;font-size:.92rem}
+.terms{margin-top:16px;padding-left:1.2em;color:var(--mute);font-size:.9rem}
+.steps{list-style:none;counter-reset:s;margin-top:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--teal));color:#fff;font-weight:700;font-size:.85rem}
+.links{list-style:none;margin-top:10px}.links li{padding:7px 0;border-bottom:1px dashed var(--line)}.links li:last-child{border:0}
+footer{padding:22px 18px 70px;color:var(--mute);font-size:.85rem;text-align:center}
+.up{position:fixed;right:16px;bottom:16px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--brand);color:var(--surface);text-decoration:none;font-size:1.2rem;box-shadow:var(--sh);z-index:15;transition:transform .2s}
+.up:hover{transform:translateY(-3px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero img{display:none}.hero{padding-bottom:84px}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.pick{grid-template-columns:1fr}.pick a{flex-direction:row;align-items:center;gap:12px}.card{padding:16px}.sechead{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.bar,.hero,.jump,.up,.legend,.nowbox{display:none!important}.js .sec:not(.on){display:block}.card,.sechead{box-shadow:none;break-inside:avoid}body{background:#fff}}
+
+</style>
+</head>
+<body id="top">
+<nav class="bar" aria-label="Sections"><a class="brand" href="#home">II IT · Timetable</a>
+<ul><li><a class="tab" href="#sec-a" data-l="a">A</a></li><li><a class="tab" href="#sec-c" data-l="c">C</a></li><li><a class="tab" href="#sec-d" data-l="d">D</a></li></ul>
+<button type="button" id="theme" aria-label="Toggle dark mode">◐</button></nav>
+
+<header class="hero"><div class="wrap">
+<div><p class="eyebrow">Department of Information Technology</p>
+<h1 id="home">II Year IT - Even Semester Timetable</h1>
+<p class="lead">Choose your section to see the weekly timetable, courses, faculty and study routine.</p>
+<ul class="pick">
+<li><a class="tab" href="#sec-a" data-l="a"><b>A</b><span>Section A</span><small>(Hall LH 626)</small></a></li>
+<li><a class="tab" href="#sec-c" data-l="c"><b>C</b><span>Section C</span><small>(Hall LH 629)</small></a></li>
+<li><a class="tab" href="#sec-d" data-l="d"><b>D</b><span>Section D</span><small>(Hall LH 632)</small></a></li></ul>
+<ul class="chips"><li>Batch 2025-2029</li><li>Effective from 07.12.2026</li><li><a href="#routine-a">Study routine</a></li><li><a href="#resources-a">Resources</a></li></ul></div>
+<img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314456b'/%3E%3Cstop offset='1' stop-color='%232a9d8f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='300' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='770' cy='60' r='120' fill='white' opacity='.1'/%3E%3Ccircle cx='680' cy='260' r='90' fill='white' opacity='.08'/%3E%3Crect x='60' y='190' width='120' height='14' rx='7' fill='white' opacity='.35'/%3E%3Crect x='60' y='215' width='80' height='14' rx='7' fill='%23f4a300'/%3E%3Ctext x='60' y='100' font-family='Georgia,serif' font-size='40' fill='white'%3EDepartment of%3C/text%3E%3Ctext x='60' y='148' font-family='Georgia,serif' font-size='40' fill='white'%3EInformation Technology%3C/text%3E%3Ctext x='60' y='270' font-family='Georgia,serif' font-size='20' fill='%23d6ecff'%3EEven Semester · Dec 2026 to May 2027%3C/text%3E%3C/svg%3E" alt="Banner reading Department of Information Technology, Even Semester" width="900" height="300">
+</div></header>
+
+<main class="wrap">
+<article class="sec" id="sec-a">
+<header class="sechead"><div><p class="eyebrow">Year II · Semester IV · Hall LH 626</p><h2>Section A Timetable</h2></div>
+<p class="nowbox" aria-live="off"></p></header>
+<ul class="jump" aria-label="On this page">
+<li><a href="#timetable-a">Timetable</a></li><li><a href="#courses-a">Courses</a></li><li><a href="#faculty-a">Faculty</a></li><li><a href="#routine-a">Study routine</a></li><li><a href="#resources-a">Resources</a></li>
+<li><a href="#sec-c">Section C</a></li><li><a href="#sec-d">Section D</a></li></ul>
+
+<section class="card" id="timetable-a"><h3>Weekly timetable</h3>
+<p class="hint">Tap a subject to highlight it across the week. <strong>LAB</strong> = 3-hour lab block, <em>(G)</em> = Gate hour.</p>
+<div class="tw"><table class="tt"><caption>Class timetable, II/IV/A (LAB = lab block, (G) = Gate hour)</caption>
+<tr><th scope="col">Day</th><th scope="col"><b>Hour 1</b><small>9:00-9:50</small></th><th scope="col"><b>Hour 2</b><small>9:50-10:40</small></th><th scope="col"><b>Hour 3</b><small>10:55-11:45</small></th><th scope="col"><b>Hour 4</b><small>11:45-12:35</small></th><th scope="col"><b>Lunch</b><small>12:35-1:15</small></th><th scope="col"><b>Hour 5</b><small>1:15-2:05</small></th><th scope="col"><b>Hour 6</b><small>2:05-2:55</small></th><th scope="col"><b>Hour 7</b><small>3:10-4:00</small></th><th scope="col"><b>Hour 8</b><small>4:00-4:50</small></th></tr>
+<tr><th scope="row">Monday</th><td class="k-DCN" data-k="DCN">DCN</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-PE" data-k="PE">PE</td><td class="lunch" rowspan="6"><strong>LUNCH</strong></td><td class="lab" colspan="3" data-k="JAVA DCN" data-t="JAVA (A) / DCN (B)"><strong>LAB</strong><span>JAVA (A)</span><span>DCN (B)</span></td><td class="k-IP" data-k="IP">IP</td></tr>
+<tr><th scope="row">Tuesday</th><td class="k-PE" data-k="PE">PE</td><td class="k-DCN" data-k="DCN">DCN</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-DCN" data-k="DCN">DCN</td></tr>
+<tr><th scope="row">Wednesday</th><td class="lab" colspan="3" data-k="DCN ADA" data-t="DCN (A) / ADA (B)"><strong>LAB</strong><span>DCN (A)</span><span>ADA (B)</span></td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-IP" colspan="2" data-k="IP">IP</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-PE" data-k="PE">PE</td></tr>
+<tr><th scope="row">Thursday</th><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-IP" data-k="IP">IP</td><td class="k-PE" data-k="PE">PE</td><td class="lab" colspan="3" data-k="ADA GP-II" data-t="ADA (A) / GP-II (B)"><strong>LAB</strong><span>ADA (A)</span><span>GP-II (B)</span></td></tr>
+<tr><th scope="row">Friday</th><td class="lab" colspan="3" data-k="JAVA GP-II" data-t="JAVA (B) / GP-II (A)"><strong>LAB</strong><span>JAVA (B)</span><span>GP-II (A)</span></td><td class="gate k-ADA" data-k="ADA"><em>ADA (G)</em></td><td class="k-PE" data-k="PE">PE</td><td class="k-DCN" data-k="DCN">DCN</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-JAVA" data-k="JAVA">JAVA</td></tr>
+<tr><th scope="row">Saturday</th><td class="k-IP" data-k="IP">IP</td><td class="gate k-JAVA" data-k="JAVA"><em>JAVA (G)</em></td><td class="gate k-DCN" data-k="DCN"><em>DCN (G)</em></td><td class="gate k-DMGT" data-k="DMGT"><em>DMGT (G)</em></td><td class="k-RIGG" colspan="2" data-k="RIGG">RIGG</td><td class="k-NPTEL" colspan="2" data-k="NPTEL">NPTEL</td></tr>
+</table></div>
+<ul class="legend" aria-label="Subjects"><li><button type="button" class="chip k-DCN" data-k="DCN" aria-pressed="false">DCN</button></li><li><button type="button" class="chip k-DMGT" data-k="DMGT" aria-pressed="false">DMGT</button></li><li><button type="button" class="chip k-JAVA" data-k="JAVA" aria-pressed="false">JAVA</button></li><li><button type="button" class="chip k-ADA" data-k="ADA" aria-pressed="false">ADA</button></li><li><button type="button" class="chip k-IP" data-k="IP" aria-pressed="false">IP</button></li><li><button type="button" class="chip k-PE" data-k="PE" aria-pressed="false">PE</button></li><li><button type="button" class="chip k-RIGG" data-k="RIGG" aria-pressed="false">RIGG</button></li><li><button type="button" class="chip k-NPTEL" data-k="NPTEL" aria-pressed="false">NPTEL</button></li></ul></section>
+
+<section class="card" id="courses-a"><h3>Courses this semester</h3>
+<ul class="courses">
+<li><h4>Theory</h4><ul>
+<li>Discrete Mathematics and Graph Theory (DMGT)</li>
+<li>Programming in Java (JAVA)</li>
+<li>Algorithms Design and Analysis (ADA)</li>
+<li>Data Communication and Computer Networks (DCN)</li>
+<li>Professional Elective I: Web Application Development / Agile Methodologies (PE)</li></ul></li>
+<li><h4>Theory cum practical</h4><ul><li>Internet Programming (IP)</li></ul></li>
+<li><h4>Laboratory</h4><ul>
+<li>Programming in Java Laboratory</li>
+<li>Algorithms Design and Analysis Laboratory</li>
+<li>Data Communication and Computer Networks Laboratory</li>
+<li>General Proficiency II (GP-II)</li></ul></li>
+<li><h4>Ability enhancement and mandatory</h4><ul>
+<li>Certification Course IV: Cloud Practitioner / Cyber Security</li>
+<li>Skill Enhancement Course II: NPTEL/MOOC</li>
+<li>Right to Information and Good Governance (RIGG)</li></ul></li>
+</ul>
+<ul class="terms"><li><strong>Gate hour (G):</strong> a free hour for self-study or doubt clearing.</li>
+<li><strong>(A) / (B) LAB:</strong> the class splits into batches A and B, which do different labs in the same slot.</li>
+<li><strong>NPTEL:</strong> online certified courses offered by the Indian Institutes of Technology.</li></ul></section>
+
+<section class="card" id="faculty-a"><h3>Faculty in-charge</h3>
+<div class="tw"><table class="fac"><caption>Course, code and faculty for II/IV/A</caption>
+<tr><th scope="col">Course</th><th scope="col">Code</th><th scope="col">Faculty</th></tr>
+<tr><th scope="colgroup" colspan="3">Theory</th></tr>
+<tr><td>Discrete Mathematics and Graph Theory</td><td>U23MATC05</td><td>Mrs. S.P. Lavanya</td></tr>
+<tr><td>Programming in Java</td><td>U23ITTC02</td><td>Dr. T. Pradeesshma</td></tr>
+<tr><td>Algorithms Design and Analysis</td><td>U23ITT404</td><td>Mrs. C. Vanaja</td></tr>
+<tr><td>Data Communication and Computer Networks</td><td>U23ITT405</td><td>Dr. B. Ananth</td></tr>
+<tr><td>Professional Elective I</td><td>U23ITE402 / U23ITE404</td><td>Mrs. C. Vanaja / Mr. R. Vijaya Prabhu / Dr. S. Balaji / Mrs. V. Padmapriya</td></tr>
+<tr><th scope="colgroup" colspan="3">Theory cum practical</th></tr>
+<tr><td>Internet Programming</td><td>U23ITB402</td><td>Dr. Puspita Dash</td></tr>
+<tr><th scope="colgroup" colspan="3">Practical</th></tr>
+<tr><td>General Proficiency II</td><td>U23ENPC02</td><td>Ms. Megavarthini</td></tr>
+<tr><td>Programming in Java Laboratory</td><td>U23ITPC02</td><td>Dr. T. Pradeesshma</td></tr>
+<tr><td>Algorithms Design and Analysis Laboratory</td><td>U23ITP401</td><td>Mrs. C. Vanaja</td></tr>
+<tr><td>Data Communication and Computer Networks Laboratory</td><td>U23ITP402</td><td>Dr. B. Ananth</td></tr>
+<tr><th scope="colgroup" colspan="3">Ability enhancement and mandatory</th></tr>
+<tr><td>Certification Course IV</td><td>U23ITC416 / U23ITC492</td><td>Mr. T. Periyasamy</td></tr>
+<tr><td>Skill Enhancement Course II: NPTEL/MOOC</td><td>U23ITS402</td><td>Mrs. C. Vanaja</td></tr>
+<tr><td>Right to Information and Good Governance</td><td>U23ITM404</td><td>Mr. V. Vijayakaran</td></tr>
+</table></div></section>
+
+<div class="two">
+<section class="card" id="routine-a"><h3>Weekly study routine</h3>
+<ol class="steps"><li>Check tomorrow's timetable the evening before.</li><li>Revise the day's notes within 24 hours.</li><li>Use Gate hours for lab records and doubts.</li><li>Finish NPTEL lectures on Saturdays.</li><li>Review the week's topics on Sunday.</li></ol></section>
+<section class="card" id="resources-a"><h3>Resources</h3>
+<ul class="links"><li><a href="https://nptel.ac.in" target="_blank" rel="noopener noreferrer">NPTEL courses</a> (opens in a new tab)</li>
+<li><a href="#timetable-a">Jump to the timetable</a></li><li><a href="#home">Back to top</a></li>
+<li><a href="#sec-c">Section C timetable</a></li><li><a href="#sec-d">Section D timetable</a></li></ul></section>
+</div>
+</article>
+<article class="sec" id="sec-c">
+<header class="sechead"><div><p class="eyebrow">Year II · Semester IV · Hall LH 629</p><h2>Section C Timetable</h2></div>
+<p class="nowbox" aria-live="off"></p></header>
+<ul class="jump" aria-label="On this page">
+<li><a href="#timetable-c">Timetable</a></li><li><a href="#courses-c">Courses</a></li><li><a href="#faculty-c">Faculty</a></li><li><a href="#routine-c">Study routine</a></li><li><a href="#resources-c">Resources</a></li>
+<li><a href="#sec-a">Section A</a></li><li><a href="#sec-d">Section D</a></li></ul>
+
+<section class="card" id="timetable-c"><h3>Weekly timetable</h3>
+<p class="hint">Tap a subject to highlight it across the week. <strong>LAB</strong> = 3-hour lab block, <em>(G)</em> = Gate hour.</p>
+<div class="tw"><table class="tt"><caption>Class timetable, II/IV/C (LAB = lab block, (G) = Gate hour)</caption>
+<tr><th scope="col">Day</th><th scope="col"><b>Hour 1</b><small>9:00-9:50</small></th><th scope="col"><b>Hour 2</b><small>9:50-10:40</small></th><th scope="col"><b>Hour 3</b><small>10:55-11:45</small></th><th scope="col"><b>Hour 4</b><small>11:45-12:35</small></th><th scope="col"><b>Lunch</b><small>12:35-1:15</small></th><th scope="col"><b>Hour 5</b><small>1:15-2:05</small></th><th scope="col"><b>Hour 6</b><small>2:05-2:55</small></th><th scope="col"><b>Hour 7</b><small>3:10-4:00</small></th><th scope="col"><b>Hour 8</b><small>4:00-4:50</small></th></tr>
+<tr><th scope="row">Monday</th><td class="k-DCN" data-k="DCN">DCN</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-IP" data-k="IP">IP</td><td class="k-PE" data-k="PE">PE</td><td class="lunch" rowspan="6"><strong>LUNCH</strong></td><td class="lab" colspan="3" data-k="DCN JAVA" data-t="DCN (A) / JAVA (B)"><strong>LAB</strong><span>DCN (A)</span><span>JAVA (B)</span></td><td class="k-ADA" data-k="ADA">ADA</td></tr>
+<tr><th scope="row">Tuesday</th><td class="k-PE" data-k="PE">PE</td><td class="lab" colspan="3" data-k="DCN JAVA" data-t="DCN (B) / JAVA (A)"><strong>LAB</strong><span>DCN (B)</span><span>JAVA (A)</span></td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-IP" colspan="2" data-k="IP">IP</td></tr>
+<tr><th scope="row">Wednesday</th><td class="k-IP" data-k="IP">IP</td><td class="lab" colspan="3" data-k="ADA GP-II" data-t="ADA (A) / GP-II (B)"><strong>LAB</strong><span>ADA (A)</span><span>GP-II (B)</span></td><td class="k-DCN" data-k="DCN">DCN</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-PE" data-k="PE">PE</td></tr>
+<tr><th scope="row">Thursday</th><td class="k-ADA" data-k="ADA">ADA</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-IP" data-k="IP">IP</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-PE" data-k="PE">PE</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-DCN" data-k="DCN">DCN</td></tr>
+<tr><th scope="row">Friday</th><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-DCN" data-k="DCN">DCN</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-PE" data-k="PE">PE</td><td class="lab" colspan="3" data-k="ADA GP-II" data-t="ADA (B) / GP-II (A)"><strong>LAB</strong><span>ADA (B)</span><span>GP-II (A)</span></td></tr>
+<tr><th scope="row">Saturday</th><td class="k-NPTEL" colspan="2" data-k="NPTEL">NPTEL</td><td class="gate k-DMGT" data-k="DMGT"><em>DMGT (G)</em></td><td class="k-ADA" data-k="ADA">ADA</td><td class="gate k-JAVA" data-k="JAVA"><em>JAVA (G)</em></td><td class="gate k-DCN" data-k="DCN"><em>DCN (G)</em></td><td class="k-RIGG" colspan="2" data-k="RIGG">RIGG</td></tr>
+</table></div>
+<ul class="legend" aria-label="Subjects"><li><button type="button" class="chip k-DCN" data-k="DCN" aria-pressed="false">DCN</button></li><li><button type="button" class="chip k-DMGT" data-k="DMGT" aria-pressed="false">DMGT</button></li><li><button type="button" class="chip k-JAVA" data-k="JAVA" aria-pressed="false">JAVA</button></li><li><button type="button" class="chip k-ADA" data-k="ADA" aria-pressed="false">ADA</button></li><li><button type="button" class="chip k-IP" data-k="IP" aria-pressed="false">IP</button></li><li><button type="button" class="chip k-PE" data-k="PE" aria-pressed="false">PE</button></li><li><button type="button" class="chip k-RIGG" data-k="RIGG" aria-pressed="false">RIGG</button></li><li><button type="button" class="chip k-NPTEL" data-k="NPTEL" aria-pressed="false">NPTEL</button></li></ul></section>
+
+<section class="card" id="courses-c"><h3>Courses this semester</h3>
+<ul class="courses">
+<li><h4>Theory</h4><ul>
+<li>Discrete Mathematics and Graph Theory (DMGT)</li>
+<li>Programming in Java (JAVA)</li>
+<li>Algorithms Design and Analysis (ADA)</li>
+<li>Data Communication and Computer Networks (DCN)</li>
+<li>Professional Elective I: Web Application Development / Agile Methodologies (PE)</li></ul></li>
+<li><h4>Theory cum practical</h4><ul><li>Internet Programming (IP)</li></ul></li>
+<li><h4>Laboratory</h4><ul>
+<li>Programming in Java Laboratory</li>
+<li>Algorithms Design and Analysis Laboratory</li>
+<li>Data Communication and Computer Networks Laboratory</li>
+<li>General Proficiency II (GP-II)</li></ul></li>
+<li><h4>Ability enhancement and mandatory</h4><ul>
+<li>Certification Course IV: Cloud Practitioner / Cyber Security</li>
+<li>Skill Enhancement Course II: NPTEL/MOOC</li>
+<li>Right to Information and Good Governance (RIGG)</li></ul></li>
+</ul>
+<ul class="terms"><li><strong>Gate hour (G):</strong> a free hour for self-study or doubt clearing.</li>
+<li><strong>(A) / (B) LAB:</strong> the class splits into batches A and B, which do different labs in the same slot.</li>
+<li><strong>NPTEL:</strong> online certified courses offered by the Indian Institutes of Technology.</li></ul></section>
+
+<section class="card" id="faculty-c"><h3>Faculty in-charge</h3>
+<div class="tw"><table class="fac"><caption>Course, code and faculty for II/IV/C</caption>
+<tr><th scope="col">Course</th><th scope="col">Code</th><th scope="col">Faculty</th></tr>
+<tr><th scope="colgroup" colspan="3">Theory</th></tr>
+<tr><td>Discrete Mathematics and Graph Theory</td><td>U23MATC05</td><td>Mrs. S. Gokila</td></tr>
+<tr><td>Programming in Java</td><td>U23ITTC02</td><td>Mr. T. Periyasamy</td></tr>
+<tr><td>Algorithms Design and Analysis</td><td>U23ITT404</td><td>Mrs. E. Valarmathi</td></tr>
+<tr><td>Data Communication and Computer Networks</td><td>U23ITT405</td><td>Dr. R. Raju</td></tr>
+<tr><td>Professional Elective I</td><td>U23ITE402 / U23ITE404</td><td>Mrs. C. Vanaja / Mr. R. Vijaya Prabhu / Dr. S. Balaji / Mrs. V. Padmapriya</td></tr>
+<tr><th scope="colgroup" colspan="3">Theory cum practical</th></tr>
+<tr><td>Internet Programming</td><td>U23ITB402</td><td>Mr. R. Suresh</td></tr>
+<tr><th scope="colgroup" colspan="3">Practical</th></tr>
+<tr><td>General Proficiency II</td><td>U23ENPC02</td><td>New Faculty-I</td></tr>
+<tr><td>Programming in Java Laboratory</td><td>U23ITPC02</td><td>Mr. T. Periyasamy</td></tr>
+<tr><td>Algorithms Design and Analysis Laboratory</td><td>U23ITP401</td><td>Mrs. E. Valarmathi</td></tr>
+<tr><td>Data Communication and Computer Networks Laboratory</td><td>U23ITP402</td><td>Mr. D. Prabhu</td></tr>
+<tr><th scope="colgroup" colspan="3">Ability enhancement and mandatory</th></tr>
+<tr><td>Certification Course IV</td><td>U23ITC416 / U23ITC492</td><td>Mr. T. Periyasamy</td></tr>
+<tr><td>Skill Enhancement Course II: NPTEL/MOOC</td><td>U23ITS402</td><td>Ms. Durgadevi</td></tr>
+<tr><td>Right to Information and Good Governance</td><td>U23ITM404</td><td>Mrs. E. Valarmathi</td></tr>
+</table></div></section>
+
+<div class="two">
+<section class="card" id="routine-c"><h3>Weekly study routine</h3>
+<ol class="steps"><li>Check tomorrow's timetable the evening before.</li><li>Revise the day's notes within 24 hours.</li><li>Use Gate hours for lab records and doubts.</li><li>Finish NPTEL lectures on Saturdays.</li><li>Review the week's topics on Sunday.</li></ol></section>
+<section class="card" id="resources-c"><h3>Resources</h3>
+<ul class="links"><li><a href="https://nptel.ac.in" target="_blank" rel="noopener noreferrer">NPTEL courses</a> (opens in a new tab)</li>
+<li><a href="#timetable-c">Jump to the timetable</a></li><li><a href="#home">Back to top</a></li>
+<li><a href="#sec-a">Section A timetable</a></li><li><a href="#sec-d">Section D timetable</a></li></ul></section>
+</div>
+</article>
+<article class="sec" id="sec-d">
+<header class="sechead"><div><p class="eyebrow">Year II · Semester IV · Hall LH 632</p><h2>Section D Timetable</h2></div>
+<p class="nowbox" aria-live="off"></p></header>
+<ul class="jump" aria-label="On this page">
+<li><a href="#timetable-d">Timetable</a></li><li><a href="#courses-d">Courses</a></li><li><a href="#faculty-d">Faculty</a></li><li><a href="#routine-d">Study routine</a></li><li><a href="#resources-d">Resources</a></li>
+<li><a href="#sec-a">Section A</a></li><li><a href="#sec-c">Section C</a></li></ul>
+
+<section class="card" id="timetable-d"><h3>Weekly timetable</h3>
+<p class="hint">Tap a subject to highlight it across the week. <strong>LAB</strong> = 3-hour lab block, <em>(G)</em> = Gate hour.</p>
+<div class="tw"><table class="tt"><caption>Class timetable, II/IV/D (LAB = lab block, (G) = Gate hour)</caption>
+<tr><th scope="col">Day</th><th scope="col"><b>Hour 1</b><small>9:00-9:50</small></th><th scope="col"><b>Hour 2</b><small>9:50-10:40</small></th><th scope="col"><b>Hour 3</b><small>10:55-11:45</small></th><th scope="col"><b>Hour 4</b><small>11:45-12:35</small></th><th scope="col"><b>Lunch</b><small>12:35-1:15</small></th><th scope="col"><b>Hour 5</b><small>1:15-2:05</small></th><th scope="col"><b>Hour 6</b><small>2:05-2:55</small></th><th scope="col"><b>Hour 7</b><small>3:10-4:00</small></th><th scope="col"><b>Hour 8</b><small>4:00-4:50</small></th></tr>
+<tr><th scope="row">Monday</th><td class="lab" colspan="3" data-k="DCN JAVA" data-t="DCN (A) / JAVA (B)"><strong>LAB</strong><span>DCN (A)</span><span>JAVA (B)</span></td><td class="k-PE" data-k="PE">PE</td><td class="lunch" rowspan="6"><strong>LUNCH</strong></td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-DMGT" data-k="DMGT">DMGT</td></tr>
+<tr><th scope="row">Tuesday</th><td class="k-PE" data-k="PE">PE</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-IP" colspan="2" data-k="IP">IP</td><td class="lab" colspan="3" data-k="ADA GP-II" data-t="ADA (A) / GP-II (B)"><strong>LAB</strong><span>ADA (A)</span><span>GP-II (B)</span></td><td class="k-DCN" data-k="DCN">DCN</td></tr>
+<tr><th scope="row">Wednesday</th><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-DCN" data-k="DCN">DCN</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-IP" data-k="IP">IP</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-PE" data-k="PE">PE</td></tr>
+<tr><th scope="row">Thursday</th><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="lab" colspan="3" data-k="DCN GP-II" data-t="DCN (B) / GP-II (A)"><strong>LAB</strong><span>DCN (B)</span><span>GP-II (A)</span></td><td class="k-PE" data-k="PE">PE</td><td class="k-DCN" data-k="DCN">DCN</td><td class="k-DMGT" data-k="DMGT">DMGT</td><td class="k-JAVA" data-k="JAVA">JAVA</td></tr>
+<tr><th scope="row">Friday</th><td class="k-DCN" data-k="DCN">DCN</td><td class="lab" colspan="3" data-k="JAVA ADA" data-t="JAVA (A) / ADA (B)"><strong>LAB</strong><span>JAVA (A)</span><span>ADA (B)</span></td><td class="k-PE" data-k="PE">PE</td><td class="k-ADA" data-k="ADA">ADA</td><td class="k-JAVA" data-k="JAVA">JAVA</td><td class="k-IP" data-k="IP">IP</td></tr>
+<tr><th scope="row">Saturday</th><td class="gate k-ADA" data-k="ADA"><em>ADA (G)</em></td><td class="gate k-JAVA" data-k="JAVA"><em>JAVA (G)</em></td><td class="k-IP" data-k="IP">IP</td><td class="gate k-DCN" data-k="DCN"><em>DCN (G)</em></td><td class="k-RIGG" colspan="2" data-k="RIGG">RIGG</td><td class="k-NPTEL" colspan="2" data-k="NPTEL">NPTEL</td></tr>
+</table></div>
+<ul class="legend" aria-label="Subjects"><li><button type="button" class="chip k-DCN" data-k="DCN" aria-pressed="false">DCN</button></li><li><button type="button" class="chip k-DMGT" data-k="DMGT" aria-pressed="false">DMGT</button></li><li><button type="button" class="chip k-JAVA" data-k="JAVA" aria-pressed="false">JAVA</button></li><li><button type="button" class="chip k-ADA" data-k="ADA" aria-pressed="false">ADA</button></li><li><button type="button" class="chip k-IP" data-k="IP" aria-pressed="false">IP</button></li><li><button type="button" class="chip k-PE" data-k="PE" aria-pressed="false">PE</button></li><li><button type="button" class="chip k-RIGG" data-k="RIGG" aria-pressed="false">RIGG</button></li><li><button type="button" class="chip k-NPTEL" data-k="NPTEL" aria-pressed="false">NPTEL</button></li></ul></section>
+
+<section class="card" id="courses-d"><h3>Courses this semester</h3>
+<ul class="courses">
+<li><h4>Theory</h4><ul>
+<li>Discrete Mathematics and Graph Theory (DMGT)</li>
+<li>Programming in Java (JAVA)</li>
+<li>Algorithms Design and Analysis (ADA)</li>
+<li>Data Communication and Computer Networks (DCN)</li>
+<li>Professional Elective I: Web Application Development / Agile Methodologies (PE)</li></ul></li>
+<li><h4>Theory cum practical</h4><ul><li>Internet Programming (IP)</li></ul></li>
+<li><h4>Laboratory</h4><ul>
+<li>Programming in Java Laboratory</li>
+<li>Algorithms Design and Analysis Laboratory</li>
+<li>Data Communication and Computer Networks Laboratory</li>
+<li>General Proficiency II (GP-II)</li></ul></li>
+<li><h4>Ability enhancement and mandatory</h4><ul>
+<li>Certification Course IV: Cloud Practitioner / Cyber Security</li>
+<li>Skill Enhancement Course II: NPTEL/MOOC</li>
+<li>Right to Information and Good Governance (RIGG)</li></ul></li>
+</ul>
+<ul class="terms"><li><strong>Gate hour (G):</strong> a free hour for self-study or doubt clearing.</li>
+<li><strong>(A) / (B) LAB:</strong> the class splits into batches A and B, which do different labs in the same slot.</li>
+<li><strong>NPTEL:</strong> online certified courses offered by the Indian Institutes of Technology.</li></ul></section>
+
+<section class="card" id="faculty-d"><h3>Faculty in-charge</h3>
+<div class="tw"><table class="fac"><caption>Course, code and faculty for II/IV/D</caption>
+<tr><th scope="col">Course</th><th scope="col">Code</th><th scope="col">Faculty</th></tr>
+<tr><th scope="colgroup" colspan="3">Theory</th></tr>
+<tr><td>Discrete Mathematics and Graph Theory</td><td>U23MATC05</td><td>Mrs. S. Gokila</td></tr>
+<tr><td>Programming in Java</td><td>U23ITTC02</td><td>Mr. P. Praveenkumar</td></tr>
+<tr><td>Algorithms Design and Analysis</td><td>U23ITT404</td><td>Ms. V. Keerthana</td></tr>
+<tr><td>Data Communication and Computer Networks</td><td>U23ITT405</td><td>Mr. G. Prabu</td></tr>
+<tr><td>Professional Elective I</td><td>U23ITE402 / U23ITE404</td><td>Mrs. C. Vanaja / Mr. R. Vijaya Prabhu / Dr. S. Balaji / Mrs. V. Padmapriya</td></tr>
+<tr><th scope="colgroup" colspan="3">Theory cum practical</th></tr>
+<tr><td>Internet Programming</td><td>U23ITB402</td><td>Mr. R. Suresh</td></tr>
+<tr><th scope="colgroup" colspan="3">Practical</th></tr>
+<tr><td>General Proficiency II</td><td>U23ENPC02</td><td>New Faculty-I</td></tr>
+<tr><td>Programming in Java Laboratory</td><td>U23ITPC02</td><td>Mr. P. Praveenkumar</td></tr>
+<tr><td>Algorithms Design and Analysis Laboratory</td><td>U23ITP401</td><td>Ms. V. Keerthana</td></tr>
+<tr><td>Data Communication and Computer Networks Laboratory</td><td>U23ITP402</td><td>Mr. G. Prabu</td></tr>
+<tr><th scope="colgroup" colspan="3">Ability enhancement and mandatory</th></tr>
+<tr><td>Certification Course IV</td><td>U23ITC416 / U23ITC492</td><td>Mr. T. Periyasamy</td></tr>
+<tr><td>Skill Enhancement Course II: NPTEL/MOOC</td><td>U23ITS402</td><td>Ms. V. Keerthana</td></tr>
+<tr><td>Right to Information and Good Governance</td><td>U23ITM404</td><td>Mr. G. Prabu</td></tr>
+</table></div></section>
+
+<div class="two">
+<section class="card" id="routine-d"><h3>Weekly study routine</h3>
+<ol class="steps"><li>Check tomorrow's timetable the evening before.</li><li>Revise the day's notes within 24 hours.</li><li>Use Gate hours for lab records and doubts.</li><li>Finish NPTEL lectures on Saturdays.</li><li>Review the week's topics on Sunday.</li></ol></section>
+<section class="card" id="resources-d"><h3>Resources</h3>
+<ul class="links"><li><a href="https://nptel.ac.in" target="_blank" rel="noopener noreferrer">NPTEL courses</a> (opens in a new tab)</li>
+<li><a href="#timetable-d">Jump to the timetable</a></li><li><a href="#home">Back to top</a></li>
+<li><a href="#sec-a">Section A timetable</a></li><li><a href="#sec-c">Section C timetable</a></li></ul></section>
+</div>
+</article>
+</main>
+<footer class="wrap"><p>Source: IT Department class timetable, even semester, effective 07.12.2026.</p></footer>
+<a class="up" href="#home" aria-label="Back to top">↑</a>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var SL=[[540,590],[590,640],[655,705],[705,755],[795,845],[845,895],[910,960],[960,1010]];
+var NM={DCN:"Data Communication and Computer Networks",DMGT:"Discrete Mathematics and Graph Theory",JAVA:"Programming in Java",ADA:"Algorithms Design and Analysis",IP:"Internet Programming",PE:"Professional Elective I",RIGG:"Right to Information and Good Governance",NPTEL:"NPTEL / MOOC"};
+var secs=$$(".sec"),tabs=$$(".tab"),cur="a",sel=null,model={};
+
+/* read each timetable once: rows -> cells with slot start and span */
+secs.forEach(function(sec){
+  var rows=[];
+  $$("table.tt tr",sec).forEach(function(tr){
+    var th=$("th[scope=row]",tr);if(!th)return;
+    var s=0,cells=[];
+    [].forEach.call(tr.children,function(c){if(c.tagName!=="TD"||c.rowSpan>1)return;cells.push({el:c,s:s,n:c.colSpan});s+=c.colSpan});
+    rows.push({th:th,day:th.textContent.replace(/\s*· today/,"").trim(),cells:cells});
+  });
+  model[sec.id.slice(-1)]={rows:rows,box:$(".nowbox",sec)};
+  var b=model[sec.id.slice(-1)].box;b.innerHTML='<i></i><span></span><b></b>';
+});
+
+/* routing: #sec-c, #timetable-c ... show that section, then scroll to the target */
+function letter(){var m=location.hash.match(/-([acd])$/);if(m)return m[1];try{var s=localStorage.getItem("sec");if(s&&model[s])return s}catch(e){}return"a"}
+function route(){
+  cur=letter();try{localStorage.setItem("sec",cur)}catch(e){}
+  secs.forEach(function(s){s.classList.toggle("on",s.id==="sec-"+cur)});
+  tabs.forEach(function(a){a.setAttribute("aria-current",String(a.dataset.l===cur))});
+  document.title="Section "+cur.toUpperCase()+" · II Year IT Timetable";
+  var id=location.hash.slice(1),el=id&&document.getElementById(id);
+  if(el&&id!=="home")requestAnimationFrame(function(){el.scrollIntoView()});
+  tick();
+}
+
+function label(td){
+  if(td.classList.contains("lab"))return"Lab: "+td.dataset.t;
+  if(td.classList.contains("gate"))return td.dataset.k+" (Gate hour)";
+  var k=td.dataset.k;return NM[k]?NM[k]+" ("+k+")":td.textContent.trim();
+}
+function tick(){
+  var d=new Date(),m=d.getHours()*60+d.getMinutes(),today=DAYS[d.getDay()],cs=-1;
+  SL.forEach(function(x,i){if(m>=x[0]&&m<x[1])cs=i});
+  Object.keys(model).forEach(function(k){model[k].rows.forEach(function(r){
+    r.th.classList.toggle("today",r.day===today);
+    r.cells.forEach(function(c){c.el.classList.toggle("now",r.day===today&&cs>-1&&cs>=c.s&&cs<c.s+c.n)});
+  })});
+  var md=model[cur],box=md.box,row=md.rows.filter(function(r){return r.day===today})[0],now=null,next=null;
+  if(row){row.cells.forEach(function(c){if(cs>-1&&cs>=c.s&&cs<c.s+c.n)now=c});
+    if(!now)for(var i=0;i<row.cells.length;i++)if(SL[row.cells[i].s][0]>m){next=row.cells[i];break}}
+  var t,p=0;
+  if(now){var st=SL[now.s][0],en=SL[now.s+now.n-1][1];t="Now: "+label(now.el)+" · "+(en-m)+" min left";p=Math.round((m-st)/(en-st)*100)}
+  else if(next)t="Next: "+label(next.el)+" · in "+(SL[next.s][0]-m)+" min";
+  else t=today==="Sunday"?"No classes today. Enjoy your Sunday!":"No more classes today";
+  var sp=$("span",box);if(sp.textContent!==t)sp.textContent=t;
+  $("b",box).style.width=p+"%";box.classList.add("on");
+}
+
+/* click a subject (cell or chip) to highlight it everywhere */
+function mark(){
+  $$(".tt").forEach(function(t){t.classList.toggle("dim",!!sel)});
+  $$(".tt td[data-k]").forEach(function(td){td.classList.toggle("hl",!!sel&&td.dataset.k.split(" ").indexOf(sel)>-1)});
+  $$(".chip").forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.k===sel))});
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("td[data-k],.chip");
+  if(!t||t.classList.contains("lunch"))return;
+  var k=t.dataset.k.split(" ")[0];sel=sel===k?null:k;mark();
+});
+
+/* theme */
+$("#theme").addEventListener("click",function(){
+  var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}
+});
+
+window.addEventListener("hashchange",route);
+route();setInterval(tick,20000);
+})();
+
+</script>
+</body>
+</html>
